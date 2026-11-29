@@ -14,7 +14,7 @@ class MessageController extends Controller
 
         Message::create($data);
 
-        return redirect('/contact');
+        return redirect('/contact')->with('success', 'Your message has successfully reached to our server, we appreciate for your feedback.');
     }
 
     public function destroy(Message $message)

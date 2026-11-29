@@ -95,9 +95,8 @@ class ExploreController extends Controller
 
             if ($request->hasFile('image')) {
                 $old = $portfolio->image;
-                $portfolio->image = $request->file('image')
+                $data['image'] = $request->file('image')
                 ->store('venue', 'public');
-                $portfolio->save();
 
             if ($old) Storage::disk('public')->delete($old);
             }
