@@ -36,7 +36,7 @@
 
                 <div class="flex flex-col gap-5 text-sm">
                     @auth
-                    <a href="{{ route('dashboard-route') }}" class="text-white font-bold hover:text-amber-300 transition">Dashboard</a>
+                    <a href="{{ route('dashboard-route') }}" class="text-black font-bold hover:text-amber-300 transition">Dashboard</a>
                     @endauth
                     @guest
                     <a href="{{ route('login') }}" class="text-black hover:text-yellow-500">Login</a>

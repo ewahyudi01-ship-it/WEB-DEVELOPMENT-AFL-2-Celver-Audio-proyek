@@ -36,9 +36,9 @@ class ExploreController extends Controller
 
     public function index(Request $request) {
         $search = $request->query('search', ''); //'' diggunakan SAAT user tidak memasukan search apapun, maka '' ini sebagai nilai default yang bertujuan untuk menampilkan semua data, instead mengembalikan null
-        $portfolios = Venue::where('titlePlace', 'like',  //ditambahin operator'like' ini karena sebelumnya gaada operator ini maka laravel nya bakal nyari sama persis yang di input di form nya, terus meskipun kamu ketik judul nya sama persis 'qwe' gitu tetap tidak muncul karena di db yang dicari bukan 'qwe' tapi '%'qwe%' dan ngasi function 'like' itu biar bisa munculin judul yang mirip dengan yang kamu search
-        '%' . $search . '%')->orderBy('id')->paginate(10)->withQueryString();
-        return view('index-search.venueIndex', compact('portfolios'));
+        $venues = Venue::where('titlePlace', 'like',  //ditambahin operator'like' ini karena sebelumnya gaada operator ini maka laravel nya bakal nyari sama persis yang di input di form nya, terus meskipun kamu ketik judul nya sama persis 'qwe' gitu tetap tidak muncul karena di db yang dicari bukan 'qwe' tapi '%'qwe%' dan ngasi function 'like' itu biar bisa munculin judul yang mirip dengan yang kamu search
+        '%' . $search . '%')->orderBy('id')->paginate(9)->withQueryString();
+        return view('index-search.venueIndex', compact('venues'));
     }
 
 

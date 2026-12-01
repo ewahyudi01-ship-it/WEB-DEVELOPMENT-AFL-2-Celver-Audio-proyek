@@ -83,14 +83,14 @@
             @auth
                 <p class="text-md text-center text-shadow-2xs text-white z-10 tracking-[7px]">Welcome, {{ auth()->user()->name }}</p>
 
-            <div class="relative flex justify-center pt-5 w-full h-fit">
-                <form action="/logout" method="POST">
-                    @csrf
-                    <button type="submit" onclick="return confirm('Logout?')"
-                        class="px-6 py-2.5 rounded-xl text-md font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.3)] hover:shadow-[0_0_20px_rgba(251,191,36,0.5)] transition cursor-pointer z-20">Logout
-                    </button>
-                </form>
-            </div>
+                <div class="relative flex justify-center pt-5 w-full h-fit">
+                    <form action="/logout" method="POST">
+                        @csrf
+                        <button type="submit" onclick="return confirm('Logout?')"
+                            class="px-6 py-2.5 rounded-xl text-md font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.3)] hover:shadow-[0_0_20px_rgba(251,191,36,0.5)] transition cursor-pointer z-20">Logout
+                        </button>
+                    </form>
+                </div>
             @endauth
         </div>
 

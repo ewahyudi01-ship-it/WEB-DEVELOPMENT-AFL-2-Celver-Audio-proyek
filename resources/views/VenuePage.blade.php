@@ -75,10 +75,10 @@
                                     <input type="text" name="search"
                                     placeholder="Search portfolio"
                                     value="{{ request('search') }}"
-                                    class="border px-5 border-amber-400/40 text-neutral-400 text-xl lg:text-xl rounded-2xl mb-4 focus:outline-none" >
+                                    class="border px-5 border-amber-400/60 text-neutral-400 text-xl lg:text-xl rounded-2xl mb-4 focus:outline-none" >
 
                                     <button type="submit"
-                                        class="px-2 border border-amber-400/40 text-neutral-400 text-xl lg:text-2xl rounded-2xl  focus:outline-none">
+                                        class="px-2 border border-amber-400/60 text-neutral-400 text-xl lg:text-2xl rounded-2xl  focus:outline-none">
                                         ⌕
                                     </button>
                                 </form>
