@@ -14,8 +14,8 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-        'name' => 'Student',
-        'email' => 'student@example.com',
+        'name' => 'Admin-CA',
+        'email' => 'celveraudio@pm.me',
         'password' => \Illuminate\Support\Facades\Hash::make('demo1234'),
         ]);
     }

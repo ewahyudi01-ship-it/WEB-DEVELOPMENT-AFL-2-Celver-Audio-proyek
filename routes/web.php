@@ -11,6 +11,7 @@ use App\Http\Controllers\LayananController;
 use App\Http\Controllers\BannerController;
 use App\Http\Controllers\AchivementController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\AdminProfileController;
 
 
 
@@ -37,6 +38,15 @@ Route::post('/logout', [AuthController ::class, 'logout']);
 
 // user admin (CRUD-data mostly)
 Route::middleware ('auth')->group(function () {
+    //formAdminProfile
+    Route::get('/dashboard/view/profile', [AdminProfileController::class, 'viewProfile'])->name('profile-route');
+    Route::get('/dashboard/new/profile/', [AdminProfileController::class, 'create'])->name('new-profile-route');
+    Route::post('/save-profile', [AdminProfileController::class, 'store'])->name('save-userAdmin');
+    Route::post('/delete-profile', [AdminProfileController::class, 'destroy'])->name('delete-userAdmin');
+    Route::get('/edit-profile/{userAdmin}', [AdminProfileController::class, 'edit'])->name('edit-userAdmin');
+    Route::post('/update/profile/{userAdmin}', [AdminProfileController::class, 'update'])->name('update-userAdmin');
+    
+
     Route::get('/dashboard', [DashboardController::class, 'view'])->name('dashboard-route');
     Route::get('/dashboard/editpage', [DashboardController::class, 'viewEditContent'])->name('editDashboard-route');
     Route::get('/dashboard/view/Notification', [DashboardController::class, 'showNotification'])->name('notification-route');

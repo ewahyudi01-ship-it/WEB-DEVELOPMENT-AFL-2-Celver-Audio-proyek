@@ -17,6 +17,7 @@ class DashboardController extends Controller
 
     }
 
+
     public function viewEditContent()
     {
         return view('editPageDashboard');
