@@ -18,9 +18,9 @@
 
         <div class="flex flex-col w-full h-[460px] md:h-full max-w-4xl mx-auto px-6 intro-dashboard-1">
 
-            <div class="grid grid-flow-col grid-cols-4 grid-rows-4 gap-4 h-[450px] lg:h-[750px] backdrop-blur-md">
+            <div class="grid grid-flow-col grid-cols-4 grid-rows-4 gap-4 h-[450px] lg:h-[750px] backdrop-blur-md rounded-[35px]">
                 <a href="{{ route('editDashboard-route') }}"
-                    class="col-span-2 row-span-2 relative overflow-hidden bg-black/60 bg-linear-to-tr/srgb from-neutral-900/60 via-amber-900/20 to-amber-500/30 hover:bg-transparent rounded-tl-[35px] lg:rounded-none border border-neutral-900/0 hover:border-amber-300 transition duration-300 p-6 flex flex-col justify-end group">
+                    class="col-span-2 row-span-2 relative overflow-hidden bg-black/60 bg-linear-to-tr/srgb from-neutral-900/60 via-amber-900/20 to-amber-500/30 hover:bg-transparent rounded-tl-[35px] lg:rounded-tl-none border border-neutral-900/0 hover:border-amber-300 transition duration-300 p-6 flex flex-col justify-end group">
 
                     <img src="{{ asset('images/editLogo.png') }}" alt="Edit Contents"
                         class="absolute inset-0 w-full h-full object-cover scale-100 group-hover:scale-105 transition-all duration-500 pointer-events-none z-0">
@@ -62,7 +62,7 @@
                 </a>
 
                 <a href="{{ route('notification-route') }}"
-                    class="col-span-2 row-span-4 relative overflow-hidden bg-black/60 bg-linear-to-tl/srgb from-neutral-900/60 via-amber-900/10 to-amber-500/30 hover:bg-transparent rounded-r-[35px] lg:rounded-none border border-neutral-900/0 hover:border-amber-300  rounded-br-[35px] transition duration-300 p-6 flex flex-col justify-end group">
+                    class="col-span-2 row-span-4 relative overflow-hidden bg-black/60 bg-linear-to-tl/srgb from-neutral-900/60 via-amber-900/10 to-amber-500/30 hover:bg-transparent rounded-r-[35px] lg:rounded-tr-none lg:rounded-br-[35px] border border-neutral-900/0 hover:border-amber-300 transition duration-300 p-6 flex flex-col justify-end group">
 
                     <img src="{{ asset('images/notifLogo.png') }}" alt="Edit Contents"
                         class="absolute inset-0 translate-y-1/2 w-full h-auto flex object-cover scale-100 group-hover:scale-105 transition-all duration-500 pointer-events-none z-0">
