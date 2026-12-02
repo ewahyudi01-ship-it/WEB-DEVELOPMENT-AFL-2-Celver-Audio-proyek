@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Layanan;
+use Illuminate\Support\Facades\Storage; 
 
 class LayananController extends Controller
 {
@@ -26,22 +27,13 @@ class LayananController extends Controller
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'image' => 'required|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image' => 'nullable|image|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
-            $imageName = $request->file('image')->getClientOriginalName();
-
-            if (file_exists(public_path('images/' . $imageName))) {
-                return back()
-                    ->withErrors(['image' => 'Nama file gambar udah ada, ganti nama filenya dulu.'])
-                    ->withInput();
-            }
-
-            $request->file('image')->move(public_path('images'), $imageName);
-            $data['image'] = $imageName;
+        $data['image'] = $request->file('image')
+            ->store('service', 'public');
         }
-
         Layanan::create($data);
 
         return redirect('/dashboard/view/list-layanan/');
@@ -49,41 +41,43 @@ class LayananController extends Controller
 
     public function edit(Layanan $layanan)
     {
-        return view('dashboard-editView.Layanan.editLayanan', compact('layanan'));
+        return view('dashboard-editView.Layanan.updateLayanan', compact('layanan'));
     }
+
 
     public function update(Request $request, Layanan $layanan)
     {
         $data = $request->validate([
             'title' => 'required|string|max:255',
             'description' => 'required|string',
-            'image' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'image' => 'nullable|image|max:2048',
         ]);
 
         if ($request->hasFile('image')) {
-            $imageName = $request->file('image')->getClientOriginalName();
+            $old = $layanan->image;
+            $data['image'] = $request->file('image')
+                ->store('venue', 'public');
 
-            if (file_exists(public_path('images/' . $imageName))) {
-                return back()
-                    ->withErrors(['image' => 'Nama file gambar udah ada, ganti nama filenya dulu.'])
-                    ->withInput();
-            }
-
-            $request->file('image')->move(public_path('images'), $imageName);
-            $data['image'] = $imageName;
-        } else {
-            unset($data['image']);
+            if ($old) Storage::disk('public')->delete($old);
         }
 
-        $layanan->update($data);
+            $layanan->update($data);
 
-        return redirect('/dashboard/view/list-layanan/');
+    return redirect('/dashboard/view/list-layanan/');
     }
 
-    public function destroy(Request $request)
+
+
+    public function destroy(Layanan $layanan)
     {
-        Layanan::destroy($request->id);
+        if ($layanan->image) { 
+        Storage::disk('public')->delete($layanan->image); 
+        }
+
+        $layanan->delete();    
 
         return redirect('/dashboard/view/list-layanan/');
     }
+
+    
 }

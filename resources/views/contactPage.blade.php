@@ -25,7 +25,7 @@
 
     <div class="relative flex-1 md:mb-40 z-10 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center px-6 py-20 lg:px-24 lg:py-28">
 
-    <div class="absolute top-0 -right-20 w-36 h-36 lg:w-96 lg:h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute top-0 -right-20 w-36 h-36 lg:w-96 lg:h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="flex flex-col gap-10">
             <div class="space-y-5">
@@ -76,7 +76,7 @@
                     <h2 class="text-2xl md:text-3xl text-white font-medium">Let's talk.</h2>
 
                    <p class="text-gray-400 text-sm md:text-base leading-relaxed max-w-md">
-                    Have something in mind? Feel free to reach out to us. We would love to hear from you and help with your needs.
+                        Have something in mind? Feel free to reach out to us. We would love to hear from you and help with your needs.
                    </p>
                 </div>
 
@@ -87,9 +87,12 @@
                         <textarea name="description" placeholder="Type here..."
                         class="w-full h-40 p-4 text-amber-400/90 border rounded-lg border-t border-amber-500/30 focus:outline-none" required>{{ old('description') }}</textarea>
                         @error('description')
-                            <p class="error">{{ $message }}</p>
+                            <p class="text-red-400 text-xs mt-1">{{ $message }}</p>
                         @enderror
 
+                        @if (session('success'))
+                            <p class="text-green-400 text-xs mt-1">{{ session('success') }}</p>
+                        @endif
                     </div>
 
                     <button type="submit" class="group relative overflow-hidden w-full py-4 rounded-xl bg-gradient-to-r from-[#A77B32] to-[#D5AE68] text-[#17120A] font-semibold tracking-[2px] text-xs transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,168,85,0.2)] hover:brightness-110">

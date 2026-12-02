@@ -17,23 +17,16 @@ class DashboardController extends Controller
 
     }
 
+
     public function viewEditContent()
     {
         return view('editPageDashboard');
     }
 
 
-    public function destroy(\Illuminate\Http\Request $request)
-    {
-        testing::destroy($request->id);
-        return redirect('/testing');
-    }
-
-
-
     public function showNotification()
     {
-        $message = Message::all();
+        $message = Message::orderBy('id')->paginate(5);
 
         return view('notificationPage',[
         'messages' => $message,

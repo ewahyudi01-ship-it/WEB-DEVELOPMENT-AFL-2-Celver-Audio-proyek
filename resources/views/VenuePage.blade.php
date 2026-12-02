@@ -30,33 +30,37 @@
                     <div id="intro-stars" class="absolute top-10 right-[20%] w-1 h-1 rounded-4xl bg-amber-200 blur-xs "></div>
                 </div>
 
-                <img src="{{ asset('images/' . $scenery->image) }}"
-                    class="block w-full h-[40vh] lg:w-full lg:h-auto object-cover pointer-events-none scenery-reveal"
-                    alt="pemandangan">
+                    @if ($scenery->image)
+                        <img src="{{ asset('storage/' . $scenery->image) }}"
+                            class="block w-full h-[40vh] lg:w-full lg:h-auto object-cover pointer-events-none scenery-reveal"
+                            alt="pemandangan">
+                    @endif
 
-                    <div id="intro" class="absolute inset-0 flex w-full h-full items-center justify-center text-center px-10 lg:px-0 lg:-top-14">
-                        <h1 class="font-[Outfit] font-extralight lg:font-medium text-6xl text-white lg:tracking-widest z-0">
+                    <div id="intro" class="absolute inset-0 flex w-full h-full items-center justify-center text-center px-10 lg:px-0 lg:-top-14 z-50 lg:z-0">
+                        <h1 class="font-[Outfit] font-extralight lg:font-medium text-6xl text-white lg:tracking-widest">
                             SOUND FOR YOUR PLACES
                         </h1>
                     </div>
 
                     <div class="absolute inset-0 overflow-hidden">
 
-                        <img src="{{ asset('images/' . $interior->image) }}" class="absolute bottom-0 lg:-bottom-60 left-0 w-[400px] md:w-[1000px] lg:w-full h-auto max-w-none pointer-events-none interior-reveal z-15"
-                            alt="Interior">
 
+                    @if ($interior->image)
+                        <img src="{{ asset('storage/' . $interior->image) }}" class="absolute bottom-0 lg:-bottom-60 left-0 w-[400px] md:w-[1000px] lg:w-full h-auto max-w-none pointer-events-none interior-reveal z-15"
+                            alt="Interior">
+                    @endif
                     </div>
 
 
             </header>
 
-            <section class="relative w-full min-h-screen">
+            <section id="aboutUs-section" class="relative w-full min-h-screen">
 
                 <div class="absolute inset-0 -top-10 w-full min-h-full flex flex-col items-center justify-center bg-[#0f0c0a] z-30 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] overflow-x-hidden">
 
-                    <div class="absolute top-0 -left-20 w-68 h-68 lg:w-126 lg:h-126 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="absolute top-1/1 -left-20 w-36 h-36 lg:w-96 lg:h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="absolute top-1/2 -right-20 w-56 h-56 lg:w-96 lg:h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute top-0 -left-20 w-68 h-68 lg:w-126 lg:h-126 bg-amber-700/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute top-1/1 -left-20 w-36 h-36 lg:w-96 lg:h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
+                    <div class="absolute top-1/2 -right-20 w-56 h-56 lg:w-96 lg:h-96 bg-amber-700/10 rounded-full blur-3xl pointer-events-none"></div>
 
                     <div class="w-full h-full flex flex-col items-center px-5 py-8 lg:py-30">
                         <div id="aboutSection" class="md:w-1/2">
@@ -66,17 +70,35 @@
                                 provide planning, installation, for a wide range of settings—from local events, nightclubs, and
                                 cafes.
                             </p>
+                            <div class="relative flex flex-row justify-center w-full h-auto mt-10"> 
+                                <form action="/explore/search" method="GET">
+                                    <input type="text" name="search"
+                                    placeholder="Search portfolio"
+                                    value="{{ request('search') }}"
+                                    class="border px-5 border-amber-400/60 text-neutral-400 text-xl lg:text-xl rounded-2xl mb-4 focus:outline-none" >
+
+                                    <button type="submit"
+                                        class="px-2 border border-amber-400/60 text-neutral-400 text-xl lg:text-2xl rounded-2xl  focus:outline-none">
+                                        ⌕
+                                    </button>
+                                </form>
+                            </div>
                         </div>
 
                         <div class="w-full max-w-6xl mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:px-25">
 
                             @forelse ($venues as $venue)
-                                <div class="h-full flex flex-col border hover:border-amber-400/50 rounded-xl hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] overflow-hidden transition duration-300">
+                                <div class="h-full flex flex-col rounded-xl hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] overflow-hidden transition duration-300">
 
-                                    <div class="w-full aspect-video overflow-hidden bg-neutral-800">
-                                        <img src="{{ asset('images/' . $venue->image) }}" alt="{{ $venue->titlePlace }}"
+                                @if ($venue->image)
+                                    <div class="w-full overflow-hidden bg-neutral-800">
+                                        <img src="{{ asset('storage/' . $venue->image) }}" alt="{{ $venue->titlePlace }}"
                                             class="w-full h-full object-cover hover:scale-105 transition duration-500">
                                     </div>
+
+                                @else
+                                    <div class="relative h-full overflow-hidden "></div>
+                                @endif    
 
                                     <div class="flex flex-col flex-grow justify-between">
                                         <div>
@@ -95,6 +117,8 @@
                                     Empty Spaces here...
                                 </div>
                             @endforelse
+                            {{ $venues->links() }}
+
                         </div>
 
                     </div>
