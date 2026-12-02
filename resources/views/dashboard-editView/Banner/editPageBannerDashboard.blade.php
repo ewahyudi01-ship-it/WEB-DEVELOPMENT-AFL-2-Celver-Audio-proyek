@@ -35,9 +35,6 @@
                 </a>
             </div>
 
-
-
-
             <form action="{{ route('update-scenery-banner', $sceneryBanner) }}" method="POST" enctype="multipart/form-data" class="space-y-5">
                 @csrf
                 <div class="rounded-2xl bg-neutral-900/80 backdrop-blur-md border border-amber-500/25 p-6 lg:p-8 shadow-xl">
