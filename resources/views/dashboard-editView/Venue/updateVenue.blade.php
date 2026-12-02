@@ -7,6 +7,8 @@
         @include('shared.navbar')
     </div>
 
+        @include('shared.rayLightEffect')
+
     <div class="w-full max-w-2xl bg-neutral-900/90 backdrop-blur-md border border-amber-500/20 rounded-2xl shadow-2xl p-6 sm:p-10">
         
         <!-- Header Form -->

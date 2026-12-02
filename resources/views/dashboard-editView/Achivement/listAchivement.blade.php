@@ -13,7 +13,7 @@
 <section class="w-full lg:px-80 pt-40 lg:pt-60">
 
 
-    <div class="relative w-full h-full ">
+    <div class="relative w-full h-full text-shadow-[2px_4px_6px_rgba(0,0,0,0.5)]">
         <div class="border-b border-amber-400/20 pb-5 mb-6 flex items-center justify-between">
             <div>
                 <h1 class="text-xl lg:text-4xl font-bold text-amber-400 tracking-widest">
@@ -30,7 +30,7 @@
             </button>
             </a>
 
-            <a href="{{ route('dashboard-route') }}" 
+            <a href="{{ route('editDashboard-route') }}" 
                class="text-xs sm:text-sm text-amber-400 bg-neutral-900/60 hover:text-amber-300 hover:bg-neutral-900/20 border border-neutral-700 hover:border-amber-400/50 rounded-lg px-3 py-1.5 transition">
                 Back
             </a>
@@ -71,7 +71,7 @@
                 </div>
             </div>
         @endforeach
-        
+        {{ $achivements->links() }}
     </div>
 
 

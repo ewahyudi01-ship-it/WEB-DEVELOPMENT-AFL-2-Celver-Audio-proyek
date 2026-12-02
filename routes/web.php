@@ -63,8 +63,10 @@ Route::middleware ('auth')->group(function () {
 
     //formBanner
     Route::get('/dashboard/edit/Bannerpage', [BannerController::class, 'view'])->name('edit-Banner-route');
+    Route::post('/save-Bannerpage', [BannerController::class, 'storeInterior'])->name('store-interior-banner');
     Route::post('/dashboard/update/scenery/Bannerpage/{sceneryBanner}', [BannerController::class, 'updateScenery'])->name('update-scenery-banner');
     Route::post('/dashboard/update/interior/Bannerpage/{interiorBanner}', [BannerController::class, 'updateInterior'])->name('update-interior-banner');
+    Route::post('/dashboard/delete/interior/Bannerpage/{interiorBanner}', [BannerController::class, 'destroyInterior'])->name('delete-interior-banner');
 
 
 

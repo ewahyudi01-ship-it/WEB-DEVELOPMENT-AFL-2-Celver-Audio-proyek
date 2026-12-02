@@ -10,7 +10,7 @@ class LayananController extends Controller
 {
     public function view()
     {
-        $layanans = Layanan::all();
+        $layanans = Layanan::orderBy('id')->paginate(10);
 
         return view('dashboard-editView.Layanan.listLayanan',[
             'layanans' => $layanans

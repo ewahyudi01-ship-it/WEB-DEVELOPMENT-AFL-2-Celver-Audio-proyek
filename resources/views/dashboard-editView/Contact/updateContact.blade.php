@@ -1,15 +1,16 @@
 @extends('mainLayout')
 
 @section('content')
-<section class="min-h-screen w-full bg-neutral-950 text-white py-12 px-4 sm:px-6 flex items-center justify-center">
+<section class="min-h-screen w-full text-white py-12 px-4 sm:px-6 flex items-center justify-center">
 
     <div class="absolute inset-0">
         @include('shared.navbar')
     </div>
+
         @include('shared.rayLightEffect')
 
 
-    <div class="w-full max-w-2xl bg-neutral-900/90 backdrop-blur-md border border-amber-500/20 rounded-2xl shadow-2xl p-6 sm:p-10">
+    <div class="w-full max-w-2xl bg-neutral-900/40 backdrop-blur-md border border-amber-500/20 rounded-2xl shadow-2xl p-6 sm:p-10">
         <div class="border-b border-neutral-800 pb-5 mb-6 flex items-center justify-between">
             <div>
                 <h1 class="text-xl sm:text-2xl font-bold text-amber-400 tracking-wide">

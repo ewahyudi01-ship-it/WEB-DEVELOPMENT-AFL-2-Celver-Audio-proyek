@@ -55,12 +55,13 @@
                     </div>
             
                 <div class="relative w-full h-48 rounded-xl border border-dashed border-amber-400/40 bg-neutral-950/80 flex flex-col items-center justify-center text-center p-4 overflow-hidden">
-                    @if($sceneryBanner->image)
+                    
                     <input type="file" name="image" accept="image/*"  
                     class="absolute inset-0 w-full h-full rounded-xl px-4 py-2 text-sm text-neutral-300 border @error('image') border-red-500 @else border-neutral-700 @enderror z-10">
-
-                        <img src="{{ asset('storage/' . $sceneryBanner->image) }}" class="absolute inset-0 w-full h-fit object-cover rounded-lg border border-neutral-700 ">
-
+                    
+                        @if($sceneryBanner->image)
+                            <img src="{{ asset('storage/' . $sceneryBanner->image) }}" class="absolute inset-0 w-full h-fit object-cover rounded-lg border border-neutral-700 ">
+                        @endif
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-amber-400 mb-2 z-10 shadow-[4px_6px_16px_rgba(0,0,0,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z " />
                             </svg>
@@ -73,13 +74,13 @@
                             @enderror
                     </div>
                 </div>
-                @endif
+                
             </form>
 
 
 
 
-            <form action="{{ route('update-interior-banner', $interiorBanner) }}" method="POST" enctype="multipart/form-data" class="space-y-5">
+            <form action="{{ $interiorBanner ? route('update-interior-banner', $interiorBanner) : route('store-interior-banner') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
                 @csrf
                 <div class="rounded-2xl bg-neutral-900/80 backdrop-blur-md border border-amber-500/25 p-6 lg:p-8 shadow-xl">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
@@ -102,25 +103,36 @@
                     </div>
 
                     <div class="relative w-full h-48 rounded-xl border border-dashed border-amber-400/40 bg-neutral-950/80 flex flex-col items-center justify-center text-center p-4 overflow-hidden">
-                    @if($interiorBanner->image)
+                    
                     <input type="file" name="image" accept="image/*"  
                     class="absolute inset-0 w-full h-full rounded-xl px-4 py-2 text-sm text-neutral-300 border @error('image') border-red-500 @else border-neutral-700 @enderror z-10">
 
-                        <img src="{{ asset('storage/' . $interiorBanner->image) }}" class="absolute inset-0 w-full h-fit object-cover rounded-lg border border-neutral-700 ">
-
+                        @if($interiorBanner?->image)
+                            <img src="{{ asset('storage/' . $interiorBanner->image) }}" class="absolute inset-0 w-full h-fit object-cover rounded-lg border border-neutral-700 ">
+                        
                             <svg xmlns="http://www.w3.org/2000/svg" class="w-8 h-8 text-amber-400 mb-2 z-10 shadow-[4px_6px_16px_rgba(0,0,0,0.5)]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
                             </svg>
                             <p class="text-sm font-medium text-neutral-200 z-10 text-shadow-[2px_2px_6px_rgba(0,0,0,0.5)]">Current Image:</p>
-                            <p class="text-[9px] lg:text-xs text-neutral-400 mt-1 z-10 text-shadow-[2px_2px_6px_rgba(0,0,0,0.5)]">{{ $interiorBanner->image }}</p>
-                            @error('image')
-                                <p class="mt-2 text-sm font-medium text-red-400 z-10">
-                                    {{ $message }}
-                                </p>
-                            @enderror
-                    </div>
-                    @endif
+                            <p class="text-[9px] lg:text-xs text-neutral-400 mt-1 z-10 text-shadow-[2px_2px_6px_rgba(0,0,0,0.5)]">{{ $interiorBanner?->image }}</p>
+                        @endif
+
+                        @error('image')
+                            <p class="mt-2 text-sm font-medium text-red-400 z-10">
+                                {{ $message }}
+                            </p>
+                        @enderror
+                </div>
             </form>
+            @if($interiorBanner?->image)
+            <form action="{{ route('delete-interior-banner', $interiorBanner) }}" method="POST">
+                @csrf
+                <input type="hidden" name="id" value="{{  $interiorBanner->id   }}">
+                <input style="padding: 2px 6px;" class="text-red-400/60 border w-full border-red-400/30 hover:bg-red-500 hover:text-black rounded-lg px-3 transition"
+                    type="submit" onclick="return confirm('Are you sure want to delete this banner? This action is permanent.')"
+                    value="Delete">
+            </form>
+            @endif
         </div>
             
 
@@ -145,9 +157,9 @@
                         </p>
                     </div>    
                     <div class="w-full flex flex-row items-center justify-between lg:px-20 pt-5 py-8 lg:py-20">
-                        <div id='item-parallax' class="rounded-2xl w-[10vh] h-[10vh] lg:w-[18vh] lg:h-[18vh] outline-2 outline-dashed outline-yellow-200/50 flex items-center justify-center entrace-left-1"><span class="text-[10px] lg:text-sm text-neutral-300">Ratio 1:1</span></div>
-                        <div id='item-parallax' class="rounded-2xl w-[10vh] h-[10vh] lg:w-[18vh] lg:h-[18vh] outline-1 outline-yellow-200/50 flex items-center justify-center entrace-left-2"><span class="text-[10px] lg:text-sm text-neutral-300">Mobile view</span></div>
-                        <div id='item-parallax' class="rounded-2xl bg-black/30 w-[10vh] h-[10vh] lg:w-[18vh] lg:h-[18vh] outline-1 outline-yellow-200/50 flex items-center justify-center entrace-left-3"><span class="text-[10px] lg:text-sm text-neutral-500 pb-[50%]">Mobile view</span>
+                        <div id='item-parallax' class="rounded-2xl w-[10vh] h-[10vh] lg:w-[18vh] lg:h-[18vh] outline-2 outline-dashed outline-yellow-200/50 flex items-center justify-center"><span class="text-[10px] lg:text-sm text-neutral-300">Ratio 1:1</span></div>
+                        <div id='item-parallax' class="rounded-2xl w-[10vh] h-[10vh] lg:w-[18vh] lg:h-[18vh] outline-1 outline-yellow-200/50 flex items-center justify-center"><span class="text-[10px] lg:text-sm text-neutral-300">Mobile view</span></div>
+                        <div id='item-parallax' class="rounded-2xl bg-black/30 w-[10vh] h-[10vh] lg:w-[18vh] lg:h-[18vh] outline-1 outline-yellow-200/50 flex items-center justify-center"><span class="text-[10px] lg:text-sm text-neutral-500 pb-[50%]">Mobile view</span>
                             
                             <div class="absolute mt-4 lg:mt-6 bg-white/10 h-[3vh] w-full lg:h-[6vh] outline-1 outline-yellow-200/50 flex items-center justify-center">
                                 <br><span class="text-[10px] lg:text-sm text-neutral-300">Desktop view</span>

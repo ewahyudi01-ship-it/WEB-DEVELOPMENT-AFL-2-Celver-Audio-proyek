@@ -111,23 +111,5 @@
             duration: 1
         });
 
-        gsap.from(".entrace-left-1", {
-            x: -20,
-            opacity: 1,
-            duration: 2
-        });
-
-        gsap.from(".entrace-left-2", {
-            x: -160,
-            opacity: 1,
-            duration: 2
-        });
-
-        gsap.from(".entrace-left-3", {
-            x: -290,
-            opacity: 1,
-            duration: 2
-        });
-
     </script>
 </html>

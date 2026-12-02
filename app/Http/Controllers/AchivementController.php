@@ -9,7 +9,7 @@ class AchivementController extends Controller
 {
     public function view()
     {
-        $achivements = Achivement::all();
+        $achivements = Achivement::orderBy('id')->paginate(10);
         return view('dashboard-editView.Achivement.listAchivement',[
             'achivements' => $achivements
         ] );
