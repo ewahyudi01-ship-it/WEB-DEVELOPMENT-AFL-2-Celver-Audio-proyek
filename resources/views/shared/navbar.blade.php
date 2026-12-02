@@ -25,6 +25,15 @@
                 <a href="{{ route('home-route') }}#achivementSection" class="font-[Outfit] text-shadow-lg hover:text-yellow-500 transition-all duration-200 ease-out">Achivements</a>
                 <a href="{{ route('about-route') }}" class="font-[Outfit] text-shadow-lg hover:text-yellow-500 transition-all duration-200 ease-out">About</a>
                 <a href="{{ route('contact-route') }}#contactSection" class="font-[Outfit] text-shadow-lg hover:text-yellow-500 transition-all duration-200 ease-out">Contact</a>
+                @auth
+                    <form action="/logout" method="POST" class="inline">
+                        @csrf
+                        <button type="submit"
+                            class="font-[Outfit] text-shadow-lg hover:text-yellow-500 transition-all duration-200 ease-out">
+                            Logout
+                        </button>
+                    </form>
+                @endauth
             </div>
 
              <details class="relative lg:hidden">
@@ -45,6 +54,16 @@
                     <a href="{{ route('home-route') }}#achivementSection" class="text-black hover:text-yellow-500">Achievements</a>
                     <a href="/explore" class="text-black hover:text-yellow-500">About</a>
                     <a href="{{ route('contact-route') }}#contactSection" class="text-black hover:text-yellow-500">Contact</a>
+                    @auth
+                        <form action="/logout" method="POST" class="inline">
+                            @csrf
+                            <button type="submit"
+                                onclick="return confirm('Yakin mau logout?')"
+                                class="text-xs sm:text-sm font-semibold text-red-400 hover:text-red-300 border border-red-400/40 hover:border-red-400 rounded-lg px-3 py-1.5 transition cursor-pointer">
+                                Logout
+                            </button>
+                        </form>
+                    @endauth
                 </div>
             </div>
         </details>

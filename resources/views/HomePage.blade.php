@@ -205,13 +205,8 @@
                 <p>&copy; 2026 Celver Audio. All rights reserved.</p>
             </div>
 
-<<<<<<< HEAD
-            <div class="w-full flex justify-center items-center mt-8 pointer-events-none select-none">
-                <h1 class="text-[13vw] lg:text-[9vw] font-extrabold leading-none tracking-tighter text-center"
-=======
             <div class="absolute w-full justify-center items-center mt-20 lg:mt-20 pointer-events-none select-none">
                 <h1 class="text-[20vw] lg:text-[10vw] font-extrabold leading-none tracking-tighter text-center"
->>>>>>> ff9f4642baa11562c7bccee2f459e967bf893279
                     style="-webkit-text-stroke: 1px rgba(251, 191, 36, 0.25); color: transparent;">
                     CELVER AUDIO
                 </h1>
