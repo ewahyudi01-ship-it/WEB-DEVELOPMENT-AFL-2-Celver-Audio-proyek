@@ -3,7 +3,6 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\HomepageController;
 use App\Http\Controllers\ExploreController;
-use App\Http\Controllers\TestingController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MessageController;
@@ -40,13 +39,10 @@ Route::post('/logout', [AuthController ::class, 'logout']);
 Route::middleware ('auth')->group(function () {
     //formAdminProfile
     Route::get('/dashboard/view/profile', [AdminProfileController::class, 'viewProfile'])->name('profile-route');
-    Route::get('/dashboard/new/profile/', [AdminProfileController::class, 'create'])->name('new-profile-route');
-    Route::post('/save-profile', [AdminProfileController::class, 'store'])->name('save-userAdmin');
-    Route::post('/delete-profile', [AdminProfileController::class, 'destroy'])->name('delete-userAdmin');
     Route::get('/edit-profile/{userAdmin}', [AdminProfileController::class, 'edit'])->name('edit-userAdmin');
     Route::post('/update/profile/{userAdmin}', [AdminProfileController::class, 'update'])->name('update-userAdmin');
     
-
+    
     Route::get('/dashboard', [DashboardController::class, 'view'])->name('dashboard-route');
     Route::get('/dashboard/editpage', [DashboardController::class, 'viewEditContent'])->name('editDashboard-route');
     Route::get('/dashboard/view/Notification', [DashboardController::class, 'showNotification'])->name('notification-route');
@@ -56,7 +52,7 @@ Route::middleware ('auth')->group(function () {
     Route::get('/dashboard/view/list-achivement/', [AchivementController::class, 'view'])->name('list-achivement-route');
     Route::get('/dashboard/new/achivement/', [AchivementController::class, 'create'])->name('new-achivement-route');
     Route::post('/save-achivement', [AchivementController::class, 'store'])->name('save-achivement');
-    Route::post('/delete-achivement', [AchivementController::class, 'destroy'])->name('delete-achivement');
+    Route::post('/delete-achivement/{achivement}', [AchivementController::class, 'destroy'])->name('delete-achivement');
     Route::get('/edit-achivement/{achivement}', [AchivementController::class, 'edit'])->name('edit-achivement');
     Route::post('/update-achivement/{achivement}', [AchivementController::class, 'update'])->name('update-achivement');
 
@@ -94,11 +90,3 @@ Route::middleware ('auth')->group(function () {
     Route::get('/edit-portfolio/{portfolio}', [ExploreController::class, 'edit'])->name('edit-portfolio');
     Route::post('/update-portfolio/{portfolio}', [ExploreController::class, 'update'])->name('update-portfolio');
 });
-
-//formTesting (crud latihan di kelas)
-Route::get('/testing', [TestingController::class, 'index']);
-Route::get('/testing/form', [TestingController::class, 'create']);
-Route::post('/save-form', [TestingController::class, 'store'])->name('save-laptop');
-Route::post('/delete-form', [TestingController::class, 'destroy'])->name('delete-laptop');
-Route::get('/edit-form/{testing}', [TestingController::class, 'edit'])->name('edit-laptop');
-Route::post('/update-form/{testing}', [TestingController::class, 'update'])->name('update-laptop'); 

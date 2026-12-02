@@ -59,7 +59,7 @@ class LayananController extends Controller
         if ($request->hasFile('image')) {
             $old = $layanan->image;
             $data['image'] = $request->file('image')
-                ->store('venue', 'public');
+                ->store('service', 'public');
 
             if ($old) Storage::disk('public')->delete($old);
         }
