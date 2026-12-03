@@ -13,18 +13,19 @@
         <div class="absolute inset-0 bg-black/30"></div>
 
         <div class="relative items-center justify-center flex flex-col -top-13 lg:-top-0 my-auto z-20">
-            <h2 class="relative text-[#c5c2ba] font-bold top-35 lg:top-10 text-2xl lg:text-5xl text-center">PRECISION
+            <h2 class="relative text-white font-medium top-35 lg:top-10 text-2xl lg:text-4xl text-center tracking-[1px]">PRECISION
                 INSTALLATION</h2>
             <br>
-            <h2 class="relative text-[#c5c2ba] font-bold top-35 lg:top-10 text-2xl lg:text-5xl text-center">PERFORMANCE</h2>
+            <h2 class="relative text-white font-medium top-35 lg:top-10 text-2xl lg:text-4xl text-center tracking-[18px]">PERFORMANCE</h2>
             <br>
-            <h2 class="relative text-[#c5c2ba] font-bold top-35 lg:top-10 text-2xl lg:text-5xl text-center">FOR EVERY
-                MOMENTS</h2>
+            <h2 class="relative text-white font-medium top-35 lg:top-10 text-2xl lg:text-4xl text-center tracking-[5px]">FOR EVERY
+                MOMENTS
+            </h2>
 
             <div id="intro-button" class="relative mt-40 lg:mt-20 flex justify-center">
                 <a href="/explore">
                     <button
-                        class="rounded-sm bg-yellow-600 px-4 py-2 lg:px-7 font-medium text-white transition hover:bg-yellow-700">
+                        class="rounded-sm bg-amber-600 px-4 py-2 lg:px-12 font-medium text-white transition hover:bg-yellow-700">
                         Explore us
                     </button>
                 </a>
@@ -42,18 +43,18 @@
             <div class="hidden lg:block absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none z-50">
 
                 <div class="absolute -top-10 left-[15%] w-12 h-[800px] bg-gradient-to-b from-amber-300/15 via-amber-500/5 to-transparent rotate-[-40] blur-xl animate-pulse"></div>
-                <div class="absolute -top-10 left-[20%] w-12 h-[550px] bg-gradient-to-b from-amber-200/50 via-amber-500/15 to-transparent -rotate-[-20deg] blur-lg [animation:pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
-                <div class="absolute -top-10 left-[23%] w-14 h-[550px] bg-gradient-to-b from-amber-200/70 via-amber-500/15 to-transparent -rotate-[-20deg] blur-2xl [animation:pulse_7s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
-                <div class="absolute -top-20 left-[25%] w-12 h-[850px] bg-gradient-to-b from-amber-300/40 via-amber-400/10 to-transparen -rotate-[-30deg] blur-xl [animation:pulse_5s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
-                <div class="absolute -top-10 left-[37%] w-12 h-[500px] bg-gradient-to-b from-amber-300/30 via-amber-500/15 to-transparent -rotate-[-20deg] blur-lg [animation:pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
-                <div class="absolute -top-10 left-[11%] w-22 h-[550px] bg-gradient-to-b from-amber-200/20 via-amber-500/15 to-transparent -rotate-[-20deg] blur-lg "></div>
+                <div class="absolute -top-10 left-[20%] w-8 h-[550px] bg-gradient-to-b from-amber-200/50 via-amber-500/15 to-transparent -rotate-[-20deg] blur-lg [animation:pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                <div class="absolute -top-10 left-[34%] w-6 h-[350px] bg-gradient-to-b from-amber-200/20 via-amber-500/15 to-transparent -rotate-[-20deg] blur-sm [animation:pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                <div class="absolute -top-20 left-[25%] w-14 h-[850px] bg-gradient-to-b from-amber-300/40 via-amber-400/10 to-transparen -rotate-[-20deg] blur-lg [animation:pulse_7s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                <div class="absolute -top-10 left-[37%] w-12 h-[500px] bg-gradient-to-b from-amber-300/30 via-amber-500/15 to-transparent -rotate-[-20deg] blur-lg [animation:pulse_5s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
+                <div class="absolute -top-10 left-[11%] w-2 h-[550px] bg-gradient-to-b from-amber-200/20 via-amber-500/15 to-transparent -rotate-[-20deg] blur-sm "></div>
             </div>
 
 
             <div class="relative w-full lg:max-w-full h-[750px] lg:h-[750px] z-20 flex-col lg:flex-row lg:pr-60 ">
 
                 <img src="{{ asset('images/custom-bgColor.jpg.jpeg') }}" alt="Latar Belakang Gelap"
-                    class="absolute inset-0 w-full h-full lg:w-full lg:h-full object-cover z-10 pointer-events-none drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
+                    class="absolute inset-0 w-full h-full lg:w-full lg:h-full object-cover z-10 pointer-events-none drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] [animation:pulse_14s_cubic-bezier(0.4,0,0.6,1)_infinite]">
 
                 <img src="{{ asset('images/speaker_be_vibinV2.gif') }}" alt="Speaker DANCING"
                     class="absolute bottom-0 left-4 lg:left-120 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
@@ -64,7 +65,7 @@
                 <div class="relative z-10 grid grid-cols-1 lg:grid-cols-[2fr_2fr] lg:gap-12 items-center h-full w-full ">
 
                     <div class="flex w-fulf top-0 l h-full justify-center lg:justify-start items-end lg:items-center overflow-hidden">
-                        <img src="{{ asset('images/4_image.png') }}" alt="Gambar Depan"
+                        <img src="{{ asset('images/5_image.png') }}" alt="Gambar Depan"
                             class="h-full w-auto object-contain ">
                     </div>
 
@@ -94,7 +95,7 @@
 
                             @foreach($layanans as $layanan)
 
-                                <div class="relative w-72 lg:w-80 h-80 lg:h-90 mb-15 lg:mb-0 rounded-2xl overflow-hidden shrink-0 snap-start group/card border border-white/0 bg-[#2f2118] p-6 text-white backdrop-blur-sm hover:border-amber-400/40 transition-colors hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
+                                <div class="relative w-72 lg:w-80 h-80 lg:h-90 mb-15 lg:mb-0 rounded-2xl overflow-hidden shrink-0 snap-start group/card border border-white/0 bg-black/60 bg-linear-to-tl/srgb from-neutral-900/60 via-amber-900/10 to-amber-500/30 p-6 text-white backdrop-blur-sm hover:border-amber-400/40 transition-colors hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
 
                                 @if ($layanan->image)
                                     <img class="object-cover w-full h-full absolute inset-0 group-hover/card:scale-125 opacity-0 group-hover/card:opacity-100 transition-all duration-600 entered litespeed-loaded"
@@ -118,7 +119,7 @@
                             
                         </div>
                         <div class="mb-25 px-5">
-                            {{ $layanans->links() }}
+                            {{ $layanans->withQueryString()->links() }}
                         </div>
                         
                     </div>
@@ -131,12 +132,12 @@
         </section>
 
 
-        <section id='achivementSection' class="relative w-full py-20 bg-[#120a06] text-white overflow-hidden z-0">
+        <section id='achivementSection' class="relative flex w-full min-h-[780px] py-5 bg-[#120a06] text-white overflow-hidden z-0 items-center">
 
             <div class="absolute top-1/2 -right-20 w-96 h-96 bg-amber-500/10 rounded-full blur-3xl pointer-events-none">
             </div>
 
-            <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            <div class="max-w-7xl mx-auto px-6 lg:px-12 py-20 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
 
                 <div class="lg:col-span-5 flex flex-col justify-center">
                     <span class="text-amber-400 font-semibold tracking-wider uppercase text-xs mb-2">Track Record</span>
@@ -167,17 +168,9 @@
                             </p>
                         </div>
                     @endforeach
-                    {{ $achivements->links() }}
+                    {{ $achivements->withQueryString()->links() }}
                 </div>
 
-            </div>
-            
-            <div class="pt-15">
-                <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
-                    class="absolute bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
-
-                <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker DANCING"
-                    class="absolute right-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
             </div>
         </section>
     </main>

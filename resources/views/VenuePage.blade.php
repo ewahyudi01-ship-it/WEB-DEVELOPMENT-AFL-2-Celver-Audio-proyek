@@ -52,7 +52,12 @@
 
             </header>
 
-            <section id="aboutUs-section" class="relative w-full min-h-screen">
+            <section id="aboutUs-section" class="relative w-full min-h-screen overflow-y-hidden">
+
+            <div class="absolute flex w-screen h-full justify-center items-center overflow-hidden">
+                <img src="{{ asset('images/AchivementBg.jpg') }}" alt="Gambar Depan"
+                    class="absolute h-auto w-full object-contain ">
+            </div>
 
                 <div class="absolute inset-0 -top-10 w-full min-h-full flex flex-col items-center justify-center bg-[#0f0c0a] z-30 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] overflow-x-hidden">
 
@@ -121,6 +126,12 @@
 
                     </div>
                 </div>
+                <div class="pt-15">
+                    <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
+                        class="absolute bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
 
+                    <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker DANCING"
+                        class="absolute right-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
+                </div>
             </section>
 @endsection

@@ -20,6 +20,7 @@
                     <P class="text-neutral-400 text-sm text-center">Welcome back! please input gmail & password to proceed.</P>
 
                     <input type="email" name="email" value="{{ old('email') }}" placeholder="Gmail" class="py-2 px-3 text-white rounded-md border border-neutral-500/50 focus:outline-none">
+                    
                     <input type="password" name="password"  placeholder="Password" class="py-2 px-3 text-white rounded-md border border-neutral-500/50 focus:outline-none">
                         @error('email') <p class="text-red-400" >{{ $message }}</p> @enderror
                     <button class="group relative overflow-hidden w-full py-4 rounded-xl bg-gradient-to-r from-[#A77B32] to-[#D5AE68] text-[#17120A] font-semibold tracking-[2px] text-xs transition-all duration-300 hover:shadow-[0_0_30px_rgba(212,168,85,0.2)] hover:brightness-110" 
