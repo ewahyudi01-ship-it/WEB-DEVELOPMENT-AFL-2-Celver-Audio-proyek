@@ -18,7 +18,7 @@ class AuthController extends Controller
         }
 
         return back()->withErrors(['email' => 'Invalid login.'])
-        ->onlyInput('email');
+            ->onlyInput('email');
     }   
 
     public function logout(Request $request) {

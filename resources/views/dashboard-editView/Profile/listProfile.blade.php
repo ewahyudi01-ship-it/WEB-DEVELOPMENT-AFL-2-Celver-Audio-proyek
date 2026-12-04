@@ -6,16 +6,16 @@
         @include('shared.navbar')
     </div>
 
-    <div class="fixed inset-0 w-full h-full">
+    <div class="fixed inset-0 w-full h-full blur-lg">
         @include('shared.backgroundDashboard')
     </div>
 
-<section class="relative z-10 w-full px-6 lg:px-80 pt-32 lg:pt-44 pb-16">
+<section class="relative flex flex-col w-full min-h-screen justify-center px-6 pb-20 lg:px-80 z-10">
 
     <div class="w-full">
         <div class="border-b border-amber-400/20 pb-5 mb-6 flex items-center justify-between">
             <div>
-                <h1 class="text-xl lg:text-4xl font-bold text-amber-400 tracking-widest">
+                <h1 class="text-xl lg:text-2xl font-medium text-amber-400 tracking-widest">
                     ADMIN PROFILE
                 </h1>
                 <p class="text-xs sm:text-sm text-neutral-400 mt-1">
@@ -41,13 +41,13 @@
         <!-- Header Tabel -->
         <div class="grid grid-cols-12 border-b border-amber-400/30 bg-neutral-950/40 divide-x divide-amber-400/20">
             <div class="col-span-4 px-5 lg:px-8 py-4">
-                <p class="text-sm lg:text-lg font-bold text-amber-400 tracking-wide">Name</p>
+                <p class="text-sm lg:text-lg font-medium text-amber-400 tracking-wide">Name</p>
             </div>
             <div class="col-span-5 px-5 lg:px-8 py-4">
-                <p class="text-sm lg:text-lg font-bold text-amber-400 tracking-wide">Email</p>
+                <p class="text-sm lg:text-lg font-medium text-amber-400 tracking-wide">Email</p>
             </div>
             <div class="col-span-3 px-5 lg:px-8 py-4 text-center">
-                <p class="text-sm lg:text-lg font-bold text-amber-400 tracking-wide">Action</p>
+                <p class="text-sm lg:text-lg font-medium text-amber-400 tracking-wide">Action</p>
             </div>
         </div>
 
@@ -56,7 +56,7 @@
         <div class="grid grid-cols-12 items-center border-b last:border-b-0 border-amber-400/15 hover:bg-white/5 transition divide-x divide-amber-400/20">
             
             <div class="col-span-4 px-5 lg:px-8 py-5">
-                <p class="text-sm lg:text-base break-all text-neutral-100 font-bold tracking-wider">
+                <p class="text-sm lg:text-base break-all text-neutral-100 font-medium tracking-wider">
                     {{ $userAdmin->name }}
                 </p>
             </div>
