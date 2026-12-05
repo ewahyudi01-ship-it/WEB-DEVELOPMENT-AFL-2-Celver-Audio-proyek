@@ -17,7 +17,7 @@ class AuthController extends Controller
         return redirect()->intended('/dashboard');
         }
 
-        return back()->withErrors(['email' => 'Invalid login.'])
+        return back()->withErrors(['email' => 'Failed login, your Email or password is invalid.'])
             ->onlyInput('email');
     }   
 
