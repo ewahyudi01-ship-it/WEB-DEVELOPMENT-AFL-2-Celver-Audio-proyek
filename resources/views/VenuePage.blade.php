@@ -16,8 +16,8 @@
                     <div id="intro-stars" class="absolute top-10 left-[50%] w-0.5 h-0.5 rounded-4xl bg-amber-200 animate-pulse"></div>
                     <div id="intro-stars" class="absolute top-10 left-[50%] w-1 h-1 rounded-4xl bg-amber-300 blur-xs"></div>
                     <div id="intro-stars" class="absolute top-2 left-[27%] w-0.5 h-0.5 rounded-4xl bg-amber-100 animate-pulse"></div>
-                    <div id="intro-stars" class="absolute top-2 left-[27%] w-1 h-1 rounded-4xl bg-amber-200 blur-xs"></div>
-                    <div id="intro-stars" class="absolute top-8 left-[33%] w-0.5 h-0.5 rounded-4xl bg-amber-100 animate-pulse"></div>
+                    <div id="intro-stars" class="absolute top-12 left-[27%] w-1 h-1 rounded-4xl bg-amber-200 blur-xs"></div>
+                    <div id="intro-stars" class="absolute top-18 left-[33%] w-0.5 h-0.5 rounded-4xl bg-amber-100 animate-pulse"></div>
                     <div id="intro-stars" class="absolute top-8 left-[33%] w-1 h-1 rounded-4xl bg-amber-300 blur-xs animate-pulse"></div>
 
                     <div id="intro-stars" class="absolute top-8 right-[33%] w-0.5 h-0.5 rounded-4xl bg-amber-100 animate-pulse"></div>
@@ -52,14 +52,15 @@
 
             </header>
 
-            <section id="aboutUs-section" class="relative w-full min-h-screen overflow-y-hidden">
+            <section id="aboutUs-section" class="relative w-full h-screen">
 
-                <div class="absolute inset-0 -top-10 w-full min-h-full flex flex-col items-center justify-center bg-[#15110e] z-30 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] overflow-x-hidden">
+                <div class="relative -top-10 w-full min-h-screen flex flex-col items-center bg-[#15110e] z-30 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
 
-                    <div class="absolute top-0 -left-20 w-68 h-68 lg:w-126 lg:h-126 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="absolute top-1/1 -left-20 w-36 h-36 lg:w-96 lg:h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
-                    <div class="absolute top-1/2 -right-20 w-56 h-56 lg:w-96 lg:h-96 bg-amber-600/10 rounded-full blur-3xl pointer-events-none"></div>
-
+                    <div class="absolute inset-0 overflow-hidden pointer-events-none">
+                        <div class="absolute top-0 -left-20 w-68 h-68 lg:w-126 lg:h-126 bg-amber-600/10 rounded-full blur-3xl"></div>
+                        <div class="absolute bottom-0 -left-20 w-36 h-36 lg:w-96 lg:h-96 bg-amber-600/10 rounded-full blur-3xl"></div>
+                        <div class="absolute top-1/2 -right-20 w-56 h-56 lg:w-96 lg:h-96 bg-amber-600/10 rounded-full blur-3xl"></div>
+                    </div>
                     <div class="w-full h-full flex flex-col items-center px-5 py-8 lg:py-30">
                         <div id="aboutSection" class="md:w-1/2">
                             <h3 class="text-amber-400 text-5xl lg:text-5xl font-bold mb-4">About Us</h3>
@@ -86,7 +87,7 @@
                         <div class="w-full max-w-6xl mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 lg:px-26 border-t border-amber-400/40 pt-10">
 
                             @forelse ($venues as $venue)
-                                <div class="h-full flex flex-col rounded-lg hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] overflow-hidden transition duration-300">
+                                <div class="h-auto flex flex-col rounded-lg border-t border-amber-400/20 hover:drop-shadow-[0_0_4px_rgba(251,191,36,0.5)] transition duration-300">
 
                                 @if ($venue->image)
                                     <div class="w-full overflow-hidden bg-neutral-800">
@@ -120,13 +121,13 @@
                         </div>
 
                     </div>
-                </div>
-                <div class="pt-15">
-                    <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
-                        class="absolute bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
 
-                    <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker DANCING"
-                        class="absolute right-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
+                    <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
+                            class="absolute left-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
+
+                        <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker DANCING"
+                            class="absolute right-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
+
                 </div>
             </section>
 @endsection

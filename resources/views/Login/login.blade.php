@@ -1,6 +1,7 @@
 @extends('mainLayout')
 
 @section('content')
+       
 
   <div class="absolute inset-0">
         @include('shared.navbar')
@@ -10,6 +11,7 @@
         <img src="{{ asset('images/BgLogin.jpeg') }}"
         class="absolute bottom-0 w-full h-full object-cover" alt="Background">
     </div>
+    
     <div class="relative flex w-full min-h-screen items-center justify-center px-5 overflow-hidden">
 
             <form action="/login" method="POST">

@@ -12,7 +12,6 @@
             @include('shared.backgroundDashboard')
         </div>
 
-        <!-- efek sinar lagi -->
         @include('shared.rayLightEffect')
 
 
