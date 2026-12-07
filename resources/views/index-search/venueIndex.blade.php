@@ -45,7 +45,7 @@
 
 
         <div class="w-full max-w-6xl mt-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:px-25">
-        @foreach ($venues as $venue)
+        @forelse ($venues as $venue)
             <div class="h-full flex flex-col rounded-xl hover:drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] overflow-hidden transition duration-300">
 
                 @if ($venue->image)
@@ -70,7 +70,13 @@
                 </div>
 
             </div>
-        @endforeach
+
+                @empty
+                    <div class="absolute left-0 flex w-screen h-auto items-center justify-center">
+                        <p class="text-sm lg:text-3xl font-bold tracking-widest text-amber-500/30">No results match what you are looking for...</p>
+                    </div>
+
+        @endforelse
             {{ $venues->links() }}
         </div>
     </div>
