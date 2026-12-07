@@ -33,7 +33,7 @@ class LayananController extends Controller
     {
         $data = $request->validate([
             'title' => 'required|string|max:255',
-            'description' => 'required|string',
+            'description' => 'required|string|max:255',
             'image' => 'nullable|image|max:2048',
         ]);
 
