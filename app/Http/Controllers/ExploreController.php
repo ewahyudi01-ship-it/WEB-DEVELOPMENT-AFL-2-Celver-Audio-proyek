@@ -25,6 +25,13 @@ class ExploreController extends Controller
         ]);
     }
 
+    public function indexAdmin(Request $request) {
+        $search = $request->query('search', '');
+        $portfolios = Venue::where('titlePlace', 'like',  
+        '%' . $search . '%')->orderBy('id')->paginate(10)->withQueryString();
+        return view('index-search.venueIndexAdmin', compact('portfolios'));
+    }
+
     public function view()
     {
         $portfolios = Venue::orderBy('id')->paginate(10);
@@ -88,7 +95,7 @@ class ExploreController extends Controller
     public function update(Request $request, Venue $portfolio)
     {
         $data = $request->validate([
-        'titlePlace' => 'required|string|max:50|min:1',
+        'titlePlace' => 'required|string|max:50',
         'descriptionPlace' => 'nullable|string|max:1200',
         'image'  => 'nullable|image|max:2048',
         ]);

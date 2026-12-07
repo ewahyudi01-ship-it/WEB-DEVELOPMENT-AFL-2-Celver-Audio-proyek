@@ -36,9 +36,9 @@ class ContactController extends Controller
     public function update(Request $request, Contact $contact)
     {
         $data = $request->validate([
-        'whatsapp' => 'required|string|max:50|min:1',
+        'whatsapp' => 'required|string|max:50',
         'gmail' => 'required|string|max:100',
-        'lokasi'  => 'required|string|max:500|min:1',
+        'lokasi'  => 'required|string|max:500',
         ]);
 
         $contact->update($data);

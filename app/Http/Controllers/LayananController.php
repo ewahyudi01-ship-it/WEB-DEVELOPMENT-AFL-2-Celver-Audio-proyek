@@ -17,6 +17,13 @@ class LayananController extends Controller
         ] );
     }
 
+    public function index(Request $request) {
+        $search = $request->query('search', '');
+        $layanans = Layanan::where('title', 'like',  
+        '%' . $search . '%')->orderBy('id')->paginate(10)->withQueryString();
+        return view('index-search.layananIndex', compact('layanans'));
+    }
+
     public function create()
     {
         return view('dashboard-editView.Layanan.createLayanan');

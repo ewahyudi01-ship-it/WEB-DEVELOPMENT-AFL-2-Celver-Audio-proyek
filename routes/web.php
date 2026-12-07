@@ -89,4 +89,10 @@ Route::middleware ('auth')->group(function () {
     Route::post('/delete-portfolio/{portfolio}', [ExploreController::class, 'destroy'])->name('delete-portfolio');
     Route::get('/edit-portfolio/{portfolio}', [ExploreController::class, 'edit'])->name('edit-portfolio');
     Route::post('/update-portfolio/{portfolio}', [ExploreController::class, 'update'])->name('update-portfolio');
+
+    //admin search
+    Route::get('/achivement/search', [AchivementController::class, 'index'])->name('search-achivement-route');
+    Route::get('/layanan/search', [LayananController::class, 'index'])->name('search-layanan-route');
+    Route::get('/portfolio/search', [ExploreController::class, 'indexAdmin'])->name('search-portfolio-admin-route');
+
 });

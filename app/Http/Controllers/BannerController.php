@@ -40,7 +40,7 @@ class BannerController extends Controller
     public function updateInterior(Request $request, InteriorBanner $interiorBanner)
     {
       $request->validate([
-        'image' => 'nullable|image|max:15240',
+        'image' => 'nullable|image|max:2048',
       ]);
 
       if ($request->hasFile('image')) {

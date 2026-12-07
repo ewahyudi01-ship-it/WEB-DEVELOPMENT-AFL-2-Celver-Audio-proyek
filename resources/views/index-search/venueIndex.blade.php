@@ -27,9 +27,10 @@
                 </a>
             </div>
         </div>
+        
 
         <div class="relative flex flex-row justify-center w-full h-auto"> 
-                <form action="/explore/search" method="GET">
+                <form action="{{ route('search-portfolio-route') }}" method="GET">
                     <input type="text" name="search"
                         placeholder="Search portfolio"
                         value="{{ request('search') }}"

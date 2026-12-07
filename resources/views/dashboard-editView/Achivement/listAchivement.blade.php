@@ -38,7 +38,22 @@
     </div>
 
     
+    <form action="{{ route('search-achivement-route') }}" method="GET" 
+      class="relative flex flex-row items-center w-full pb-5 gap-2 lg:gap-4">
+    
+        <div class="flex-1 border px-4 border-amber-400/60 rounded-2xl bg-black/70">
+            <input type="text" name="search"
+                placeholder="Search Achivement"
+                value="{{ request('search') }}"
+                class="w-full text-neutral-300 text-sm py-2 focus:outline-none">
+        </div>
+        
+        <button type="submit"
+            class="px-4 py-1.5 border border-amber-400/60 bg-black/70 text-amber-400 text-xl lg:text-2xl rounded-2xl focus:outline-none hover:bg-amber-400/10 transition">
+            ⌕
+        </button>
 
+    </form>
 
 
 
