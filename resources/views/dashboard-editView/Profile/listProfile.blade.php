@@ -52,7 +52,6 @@
         </div>
 
         <!-- Isi Data -->
-        @foreach ($userAdmins as $userAdmin)
         <div class="grid grid-cols-12 items-center border-b last:border-b-0 border-amber-400/15 hover:bg-white/5 transition divide-x divide-amber-400/20">
             
             <div class="col-span-4 px-5 lg:px-8 py-5">
@@ -75,13 +74,9 @@
             </div>
 
         </div>
-        @endforeach
 
     </div>
 
-    <div class="mt-4">
-        {{ $userAdmins->links() }}
-    </div>
     
 </section>
 @endsection

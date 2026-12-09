@@ -10,10 +10,10 @@ class AdminProfileController extends Controller
 {
     public function viewProfile()
     {
-        $userAdmins = User::orderBy('id')->paginate(10);
+        $userAdmins = User::first();
 
         return view('dashboard-editView.Profile.listProfile', [
-            'userAdmins' => $userAdmins
+            'userAdmin' => $userAdmins
         ]);
     }
 
@@ -29,7 +29,7 @@ class AdminProfileController extends Controller
         $data = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|unique:users,email,' . $userAdmin->id,
-            'password' => 'required|string|max:100',
+            'password' => 'nullable|string|max:100',
         ]);
 
         if (!empty($data['password'])) {
