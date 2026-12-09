@@ -28,7 +28,7 @@ class AdminProfileController extends Controller
     {
         $data = $request->validate([
             'name' => 'required|string|max:255',
-            'email' => 'required|email|unique:users,email,' . $userAdmin->id,
+            'email' => 'required|email|max:255|unique:users,email,' . $userAdmin->id, # untuk memastikan format teks yang dimasukkan valid sebagai alamat email (mengandung @, domain, dll  YG EMAIL kedua: 
             'password' => 'nullable|string|max:100',
         ]);
 

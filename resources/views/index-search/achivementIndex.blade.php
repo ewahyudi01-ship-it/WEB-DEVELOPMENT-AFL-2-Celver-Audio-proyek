@@ -17,7 +17,7 @@
         <div class="border-b border-amber-400/20 pb-5 mb-6 flex items-center justify-between">
             <div>
                 <h1 class="text-xl lg:text-2xl font-medium text-amber-400 tracking-widest">
-                    ACHIVEMENTS
+                    ACHIVEMENTS SEARCH:
                 </h1>
                 <p class="text-xs sm:text-sm text-neutral-400 mt-1">
                     Modify achivement details.
