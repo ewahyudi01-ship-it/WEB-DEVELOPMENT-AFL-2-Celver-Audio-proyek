@@ -122,12 +122,13 @@
 
                     </div>
 
-                    <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
-                            class="absolute left-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
+                    <div class="relative w-full h-auto mt-30">
+                        <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
+                                class="absolute left-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
 
                         <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker DANCING"
                             class="absolute right-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
-
+                    </div>
                 </div>
             </section>
 @endsection
