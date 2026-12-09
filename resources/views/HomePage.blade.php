@@ -16,9 +16,9 @@
             <h2 class="relative text-white font-medium top-35 lg:top-10 text-2xl lg:text-4xl text-center tracking-[1px]">PRECISION
                 INSTALLATION</h2>
             <br>
-            <h2 class="relative text-white font-medium top-35 lg:top-10 text-2xl lg:text-4xl text-center tracking-[18px]">PERFORMANCE</h2>
+            <h2 class="relative text-white font-medium top-35 lg:top-10 text-2xl lg:text-4xl text-center tracking-[13px] lg:tracking-[18px]">PERFORMANCE</h2>
             <br>
-            <h2 class="relative text-white font-medium top-35 lg:top-10 text-2xl lg:text-4xl text-center tracking-[5px]">FOR EVERY
+            <h2 class="relative text-white font-medium top-35 lg:top-10 text-2xl lg:text-4xl text-center tracking-[4px] lg:tracking-[5px]">FOR EVERY
                 MOMENTS
             </h2>
 
@@ -39,10 +39,8 @@
 
         <section id='serviceSection' class="relative w-full h-auto ">
 
-            <!-- Container Efek Sinar -->
             <div class="hidden lg:block absolute top-0 right-0 w-full h-full overflow-hidden pointer-events-none z-50">
-
-                <div class="absolute -top-10 left-[15%] w-12 h-[800px] bg-gradient-to-b from-amber-300/15 via-amber-500/5 to-transparent rotate-[-40] blur-xl animate-pulse"></div>
+                <div class="absolute -top-10 left-[12%] w-12 h-[800px] bg-gradient-to-b from-amber-300/45 via-amber-500/5 to-transparent -rotate-[-20deg] blur-xl [animation:pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
                 <div class="absolute -top-10 left-[20%] w-8 h-[550px] bg-gradient-to-b from-amber-200/50 via-amber-500/15 to-transparent -rotate-[-20deg] blur-lg [animation:pulse_4s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
                 <div class="absolute -top-10 left-[34%] w-6 h-[350px] bg-gradient-to-b from-amber-200/20 via-amber-500/15 to-transparent -rotate-[-20deg] blur-sm [animation:pulse_3s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
                 <div class="absolute -top-20 left-[25%] w-14 h-[850px] bg-gradient-to-b from-amber-300/40 via-amber-400/10 to-transparen -rotate-[-20deg] blur-lg [animation:pulse_7s_cubic-bezier(0.4,0,0.6,1)_infinite]"></div>
@@ -54,7 +52,7 @@
             <div class="relative w-full lg:max-w-full h-[750px] lg:h-[750px] z-20 flex-col lg:flex-row lg:pr-60 ">
 
                 <img src="{{ asset('images/custom-bgColor.jpg.jpeg') }}" alt="Latar Belakang Gelap"
-                    class="absolute inset-0 w-full h-full lg:w-full lg:h-full object-cover z-10 pointer-events-none drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] [animation:pulse_14s_cubic-bezier(0.4,0,0.6,1)_infinite]">
+                    class="absolute inset-0 w-full h-full lg:w-full lg:h-full object-cover z-10 pointer-events-none drop-shadow-[0_0_8px_rgba(251,191,36,0.3)] [animation:pulse_8s_cubic-bezier(0.4,0,0.6,1)_infinite]">
 
                 <img src="{{ asset('images/speaker_be_vibinV2.gif') }}" alt="Speaker DANCING"
                     class="absolute bottom-0 left-4 lg:left-120 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
