@@ -74,7 +74,7 @@
                                     <input type="text" name="search"
                                     placeholder="Search portfolio"
                                     value="{{ request('search') }}"
-                                    class="border pl-4 pr-15 border-amber-400/60 text-neutral-400 text-sm py-2 rounded-2xl focus:outline-none" >
+                                    class="border pl-4 pr-5 border-amber-400/60 text-neutral-400 text-sm py-2 rounded-2xl focus:outline-none" >
 
                                     <button type="submit"
                                         class="px-2 border border-amber-400/60 text-neutral-400 text-xl lg:text-2xl rounded-2xl  focus:outline-none">
