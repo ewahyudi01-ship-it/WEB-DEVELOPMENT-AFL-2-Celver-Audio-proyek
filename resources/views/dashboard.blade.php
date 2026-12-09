@@ -100,15 +100,15 @@
         </div>
 
         <img src="{{ asset('images/speaker_be_vibinV2.gif') }}" alt="Speaker DANCING"
-            class="absolute bottom-0 left-4 lg:left-120 w-48 lg:w-56 h-auto block object-contain z-50 pointer-events-none">
+            class="hidden lg:block fixed absolute bottom-0 left-4 lg:left-120 w-48 lg:w-56 h-auto block object-contain z-50 pointer-events-none">
 
         <img src="{{ asset('images/speaker_be_vibin_2.gif') }}" alt="Speaker DANCING"
-            class="absolute bottom-0 right-4 lg:right-120 w-48 lg:w-56 h-auto block object-contain z-50 pointer-events-none">
+            class="hidden lg:block fixed absolute bottom-0 right-4 lg:right-120 w-48 lg:w-56 h-auto block object-contain z-50 pointer-events-none">
 
-        <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
+        <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker"
             class="absolute bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
 
-        <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker DANCING"
+        <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker"
             class="absolute right-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
 
     </section>
