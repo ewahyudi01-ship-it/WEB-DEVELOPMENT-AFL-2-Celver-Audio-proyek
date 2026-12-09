@@ -52,9 +52,9 @@
 
             </header>
 
-            <section id="aboutUs-section" class="relative w-full h-screen">
+            <section id="aboutUs-section" class="relative w-full min-h-screen">
 
-                <div class="relative -top-10 w-full min-h-screen flex flex-col items-center bg-[#15110e] z-30 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
+                <div class="relative -top-10 w-full min-h-screen flex flex-col items-center pb-40 lg:pb-0 bg-[#15110e] z-30 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
 
                     <div class="absolute inset-0 overflow-hidden pointer-events-none">
                         <div class="absolute top-0 -left-20 w-68 h-68 lg:w-126 lg:h-126 bg-amber-600/10 rounded-full blur-3xl"></div>
@@ -122,13 +122,11 @@
 
                     </div>
 
-                    <div class="relative w-full h-auto mt-30">
                         <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
                                 class="absolute left-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
 
                         <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker DANCING"
                             class="absolute right-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
-                    </div>
                 </div>
             </section>
 @endsection
