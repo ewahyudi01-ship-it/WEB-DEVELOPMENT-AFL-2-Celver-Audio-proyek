@@ -2,20 +2,17 @@
 
 @section('content')
 
-    {{-- Navbar --}}
     <div class="relative z-40">
         @include('shared.navbar')
     </div>
+    
     <div class="absolute inset-0 w-full h-full bg-black/10 blur-lg lg:blur rounded-xl z-10"></div>
 
-    {{-- pt-28 memberi jarak dari atas agar judul tidak tertutup navbar --}}
     <section class="relative min-h-screen w-full pt-28 pb-20 overflow-hidden">
     @include('shared.backgroundDashboard')
 
-        {{-- Efek Sinar Emas (Dari kode awal temanmu) --}}
         @include('shared.rayLightEffect')
 
-        {{-- Container Utama: Dilebarkan ke max-w-7xl agar space kosong kiri-kanan berkurang --}}
         <div class="relative z-20 max-w-7xl mx-auto flex flex-col gap-8">
 
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-amber-500/20 pb-6 z-10 text-shadow-[2px_4px_6px_rgba(0,0,0,0.5)]">
@@ -31,7 +28,7 @@
                     </p>
                 </div>
 
-                <a href="{{ url()->previous() }}" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-sm font-medium transition shrink-0">
+                <a href="{{ route('dashboard-route') }}" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-neutral-900 hover:bg-neutral-800 text-neutral-200 border border-neutral-700 text-sm font-medium transition shrink-0">
                     &larr; Back
                 </a>
             </div>
@@ -64,7 +61,6 @@
                         </a>
                     </div>
 
-                    {{--  Achievements --}}
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-neutral-950/70 border border-neutral-800 hover:border-amber-400/40 transition">
                         <div class="flex items-start sm:items-center gap-4">
                             <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold shrink-0">
@@ -82,7 +78,6 @@
                         </a>
                     </div>
 
-                    {{--  About Us --}}
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-neutral-950/70 border border-neutral-800 hover:border-amber-400/40 transition">
                         <div class="flex items-start sm:items-center gap-4">
                             <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold shrink-0">
@@ -100,7 +95,6 @@
                         </a>
                     </div>
 
-                    {{-- protofolio --}}
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl bg-neutral-950/70 border border-neutral-800 hover:border-amber-400/40 transition">
                         <div class="flex items-start sm:items-center gap-4">
                             <div class="w-10 h-10 rounded-lg bg-amber-500/15 text-amber-400 flex items-center justify-center font-bold shrink-0">

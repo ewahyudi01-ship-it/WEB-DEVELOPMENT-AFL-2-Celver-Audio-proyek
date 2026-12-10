@@ -43,12 +43,10 @@
                     </div>
 
                     <div class="absolute inset-0 overflow-hidden">
-
-
-                    @if ($interior->image)
-                        <img src="{{ asset('storage/' . $interior->image) }}" class="absolute bottom-0 lg:-bottom-60 left-0 w-[400px] md:w-[1000px] lg:w-full h-auto max-w-none pointer-events-none interior-reveal z-15"
-                            alt="Interior">
-                    @endif
+                        @if ($interior?->image)
+                            <img src="{{ asset('storage/' . $interior?->image) }}" class="absolute bottom-0 lg:-bottom-60 left-0 w-[400px] md:w-[1000px] lg:w-full h-auto max-w-none pointer-events-none interior-reveal z-15"
+                                alt="Interior">
+                        @endif
                     </div>
 
 
@@ -71,7 +69,7 @@
                                 cafes.
                             </p>
                             <div class="relative flex flex-row justify-center w-full h-auto mt-10"> 
-                                <form action="/explore/search" method="GET">
+                                <form action="{{  route('search-portfolio-route') }}" method="GET">
                                     <input type="text" name="search"
                                     placeholder="Search portfolio"
                                     value="{{ request('search') }}"

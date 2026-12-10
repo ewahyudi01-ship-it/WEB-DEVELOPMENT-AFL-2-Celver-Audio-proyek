@@ -10,10 +10,6 @@
 
     <section class="min-h-screen bg-[#100e0c]  pt-35 py-16 lg:pt-50">
 
-        <div class="relative ">
-            @include('shared.backgroundDashboard')
-        </div>
-
         <div class=" mx-auto max-w-2xl">
 
             <div class="relative flex w-full items-center justify-between">

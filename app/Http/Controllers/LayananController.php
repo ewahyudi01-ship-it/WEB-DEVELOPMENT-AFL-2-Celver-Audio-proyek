@@ -10,7 +10,7 @@ class LayananController extends Controller
 {
     public function view()
     {
-        $layanans = Layanan::all();
+        $layanans = Layanan::orderBy('id')->paginate(10);
 
         return view('dashboard-editView.Layanan.listLayanan', [
             'layanans' => $layanans
@@ -56,7 +56,7 @@ class LayananController extends Controller
         if ($request->hasFile('image')) {
             $old = $layanan->image;
             $data['image'] = $request->file('image')
-                ->store('venue', 'public');
+                ->store('service', 'public');
 
             if ($old) Storage::disk('public')->delete($old);
         }

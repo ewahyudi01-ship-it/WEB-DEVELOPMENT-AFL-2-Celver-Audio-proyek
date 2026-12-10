@@ -27,7 +27,7 @@ class ExploreController extends Controller
 
     public function view()
     {
-        $portfolios = Venue::all();
+        $portfolios = Venue::orderBy('id')->paginate(10);
         return view('dashboard-editView.Venue.listVenue',[
             'portfolios' => $portfolios
         ] );

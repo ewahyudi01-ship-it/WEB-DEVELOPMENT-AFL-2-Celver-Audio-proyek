@@ -54,7 +54,7 @@
             </div>
 
 
-            <div class="relative w-full lg:max-w-full h-[700px] lg:h-[750px] z-20 flex-col lg:flex-row lg:pr-60 ">
+            <div class="relative w-full lg:max-w-full h-[750px] lg:h-[750px] z-20 flex-col lg:flex-row lg:pr-60 ">
 
                 <img src="{{ asset('images/custom-bgColor.jpg.jpeg') }}" alt="Latar Belakang Gelap"
                     class="absolute inset-0 w-full h-full lg:w-full lg:h-full object-cover z-10 pointer-events-none drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
@@ -121,12 +121,15 @@
                             @endforeach
                             
                         </div>
-                        {{ $layanans->links() }}
+                        <div class="mb-25 px-5">
+                            {{ $layanans->links() }}
+                        </div>
+                        
                     </div>
 
                 </div>
             </div>
-            <div class="absolute bottom-0 h-[5vh] bg-gradient-to-t w-full from-black/50 via-black/20 to-transparent z-20 ">
+            <div class="absolute bottom-0 h-[2vh] lg:h-[5vh] bg-gradient-to-t w-full from-black/50 via-black/20 to-transparent z-20 ">
             </div>
 
         </section>
@@ -171,6 +174,14 @@
                     {{ $achivements->links() }}
                 </div>
 
+            </div>
+            
+            <div class="pt-15">
+                <img src="{{ asset('images/speaker-1.png') }}" alt="Speaker DANCING"
+                    class="absolute bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
+
+                <img src="{{ asset('images/speaker-2.png') }}" alt="Speaker DANCING"
+                    class="absolute right-0 bottom-0 w-48 lg:w-56 h-auto block object-contain z-40 pointer-events-none">
             </div>
         </section>
     </main>

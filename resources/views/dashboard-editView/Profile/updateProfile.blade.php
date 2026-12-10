@@ -8,7 +8,11 @@
     </div>
     @include('shared.rayLightEffect')
 
+<<<<<<< HEAD
     <div class="relative z-10 w-full max-w-2xl bg-neutral-900/90 backdrop-blur-md border border-amber-500/20 rounded-2xl shadow-2xl p-6 sm:p-10 mt-16">
+=======
+    <div class="relative z-10 w-full max-w-2xl bg-neutral-900/90 backdrop-blur-md border border-amber-500/20 rounded-2xl shadow-2xl p-6 sm:p-10">
+>>>>>>> e9200bfcfcd23cfa941447799796f32c3e0e2cc3
         <div class="border-b border-neutral-800 pb-5 mb-6 flex items-center justify-between">
             <div>
                 <h1 class="text-xl sm:text-2xl font-bold text-amber-400 tracking-wide">

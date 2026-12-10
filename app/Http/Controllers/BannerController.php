@@ -54,7 +54,28 @@ class BannerController extends Controller
     return redirect('/dashboard/edit/Bannerpage');
     }
 
-    public function destroy(\Illuminate\Http\Request $request)
+    public function storeInterior(Request $request)
     {
+     $data = $request->validate([
+        'image' => 'required|image|max:2048',
+        ]);
+
+        if ($request->hasFile('image')) {
+        $data['image'] = $request->file('image')
+            ->store('interior', 'public');
+        }
+        InteriorBanner::create($data);
+
+    return redirect('/dashboard/edit/Bannerpage');
+    }
+
+
+    public function destroyInterior(InteriorBanner $interiorBanner)
+    {
+        if ($interiorBanner->image) {
+            Storage::disk('public')->delete($interiorBanner->image);
+        }
+        $interiorBanner->delete();
+        return redirect('/dashboard/edit/Bannerpage' );
     }
 }

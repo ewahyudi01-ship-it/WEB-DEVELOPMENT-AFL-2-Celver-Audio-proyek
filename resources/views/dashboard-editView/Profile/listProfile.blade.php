@@ -22,11 +22,21 @@
                     Modify admin account details, email, and password.
                 </p>
             </div>
+<<<<<<< HEAD
 
+=======
+                <form action="/logout" method="POST">
+                    @csrf
+                    <button type="submit" onclick="return confirm('Logout?')"
+                        class="px-6 py-1.5 rounded-xl text-md font-bold text-neutral-950 bg-amber-400 hover:bg-amber-300 shadow-[0_0_15px_rgba(251,191,36,0.3)] hover:shadow-[0_0_20px_rgba(251,191,36,0.5)] transition cursor-pointer z-20">Logout
+                    </button>
+                </form>
+>>>>>>> e9200bfcfcd23cfa941447799796f32c3e0e2cc3
             <a href="{{ route('dashboard-route') }}" 
                class="text-xs sm:text-sm text-amber-400 bg-neutral-900/60 hover:text-amber-300 hover:bg-neutral-900/20 border border-neutral-700 hover:border-amber-400/50 rounded-lg px-4 py-2 transition">
                 Back
             </a>
+            
         </div>
     </div>
 

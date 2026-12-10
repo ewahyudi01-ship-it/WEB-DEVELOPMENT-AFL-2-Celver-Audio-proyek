@@ -9,7 +9,7 @@ class AchivementController extends Controller
 {
     public function view()
     {
-        $achivements = Achivement::all();
+        $achivements = Achivement::orderBy('id')->paginate(10);
         return view('dashboard-editView.Achivement.listAchivement',[
             'achivements' => $achivements
         ] );
@@ -32,9 +32,9 @@ class AchivementController extends Controller
 
         return redirect('/dashboard/view/list-achivement/');
     }
-    public function destroy(Request $request)
+    public function destroy(Achivement $achivement)
     {
-        Achivement::destroy($request->id);
+        $achivement->delete();   
         return redirect('/dashboard/view/list-achivement/');
     }
 
